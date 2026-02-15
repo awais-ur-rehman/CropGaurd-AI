@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CropGuard AI 🌾
 
-## Getting Started
+**AI-powered crop disease detection for smallholder farmers. Works offline.**
 
-First, run the development server:
+CropGuard AI is a Progressive Web App (PWA) designed to help farmers in developing countries detect crop diseases using deep learning directly on their smartphones. It runs entirely client-side using ONNX Runtime Web, ensuring functionality even without an internet connection.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+![CropGuard Header](public/icons/cropGuard.png) 
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Key Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+-   **Offline-First:** Works without internet after the initial load.
+-   **Client-Side AI:** Uses `onnxruntime-web` (WASM) to run a 20MB EfficientNet-B0 model directly in the browser. No server costs, low latency.
+-   **16 Classes Detected:** Identifies diseases for Potato, Tomato, and Bell Pepper (plus healthy states).
+-   **Region-Specific Remedies:** Provides tailored organic treatment recommendations based on the user's region (South Asia, Sub-Saharan Africa, etc.).
+-   **Scan History:** Saves past scans and results locally using IndexedDB.
+-   **PWA:** Installable as a native-like app on Android and iOS.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠 Tech Stack
 
-## Learn More
+-   **Framework:** [Next.js 14](https://nextjs.org/) (App Router)
+-   **Language:** TypeScript
+-   **Styling:** Tailwind CSS
+-   **AI Inference:** [ONNX Runtime Web](https://onnxruntime.ai/docs/execution-providers/webassembly-execution-provider.html)
+-   **State Management:** React Hooks
+-   **Local Database:** IndexedDB (via custom hooks)
+-   **Icons:** Lucide React
 
-To learn more about Next.js, take a look at the following resources:
+## 📦 Installation & Getting Started
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/awais-ur-rehman/CropGaurd-AI.git
+    cd CropGaurd-AI
+    ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
 
-## Deploy on Vercel
+3.  **Run the development server:**
+    ```bash
+    npm run dev
+    ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4.  **Open in browser:**
+    Navigate to [http://localhost:3000](http://localhost:3000)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## ☁️ Deployment on Vercel
+
+This project is optimized for deployment on Vercel.
+
+1.  Push your code to a GitHub repository.
+2.  Import the project in Vercel.
+3.  **Build Settings:**
+    -   Framework Preset: **Next.js**
+    -   Build Command: `npm run build` (This includes the `copy-ort-wasm` script to ensure ONNX files are present).
+    -   Output Directory: `.next`
+
+> **Note:** The `package.json` includes a custom build script (`npm run copy-ort-wasm && next build`) to automatically copy the required `onnxruntime-web` WASM text files (`.mjs`) to the `public/` directory during the build process. This is critical for the AI model to load correctly.
+
+## 📱 PWA Features
+
+To test PWA features locally:
+1.  Run `npm run build` to generate the service worker.
+2.  Run `npm start` to serve the production build.
+3.  Open in Chrome and look for the "Install" icon in the address bar.
+
+## 📄 License
+
+This project is open-source and available under the content of the repository.
+
+---
+
+**Developed with ❤️ for Farmers**

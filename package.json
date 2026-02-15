@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run copy-ort-wasm && next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "copy-ort-wasm": "cp node_modules/onnxruntime-web/dist/*.mjs public/"
   },
   "dependencies": {
     "lucide-react": "^0.564.0",
