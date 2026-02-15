@@ -1,0 +1,14 @@
+export const MODEL_PATH = '/models/cropguard_model.onnx';
+export const IMG_SIZE = 224;
+export const RESIZE_SIZE = 256;
+export const IMAGENET_MEAN = [0.485, 0.456, 0.406] as const;
+export const IMAGENET_STD = [0.229, 0.224, 0.225] as const;
+export const NUM_CLASSES = 16;
+export const CONFIDENCE_THRESHOLD = 0.05;
+export const TOP_K = 3;
+export const PLANTVILLAGE_INDEX = 2;
+export const DB_NAME = 'cropguard-db';
+export const DB_VERSION = 1;
+export const STORE_NAME = 'scans';
+export const REGION_STORAGE_KEY = 'cropguard-region';
+export const APP_VERSION = '1.0.0';
